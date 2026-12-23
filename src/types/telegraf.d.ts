@@ -8,6 +8,7 @@ declare module 'telegraf' {
     public dbchat: DocumentType<Chat>
     public chatMember?: ChatMember
     public isAdministrator: boolean
+    public callbackQueryAnswered?: boolean
     replyWithMarkdown(
       markdown: string,
       extra?: tt.ExtraEditMessage | Extra

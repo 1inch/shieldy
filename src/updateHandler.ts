@@ -11,6 +11,7 @@ import { checkMemberChange, setupNewcomers } from '@helpers/newcomers'
 import { setupTimeLimit } from '@commands/timeLimit'
 import { setupLock } from '@commands/lock'
 import { checkTime } from '@middlewares/checkTime'
+import { answerCallbackQuery } from '@middlewares/answerCallbackQuery'
 import { setupRestrict } from '@commands/restrict'
 import { checkRestrict } from '@middlewares/checkRestrict'
 import { setupNoChannelLinks } from '@commands/noChannelLinks'
@@ -51,6 +52,8 @@ import { setup1inchInfo } from '@commands/1inch'
 import { checkSubscription } from '@middlewares/checkSubscription'
 import { setupSubscription } from '@commands/subscription'
 
+// Answer callback queries even if a later middleware drops the update
+bot.use(answerCallbackQuery)
 // Ignore all messages that are too old
 bot.use(checkTime)
 // Check block list

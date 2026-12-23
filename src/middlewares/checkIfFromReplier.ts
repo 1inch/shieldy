@@ -1,5 +1,6 @@
 import { Context } from 'telegraf'
 import { strings } from '@helpers/strings'
+import { answerCbQuerySafe } from '@helpers/answerCbQuery'
 
 export async function checkIfFromReplier(ctx: Context, next: () => any) {
   if (
@@ -19,11 +20,10 @@ export async function checkIfFromReplier(ctx: Context, next: () => any) {
       return
     }
     if (ctx.callbackQuery.from.id !== message.reply_to_message.from.id) {
-      try {
-        await ctx.answerCbQuery(strings(ctx.dbchat, 'only_author_can_reply'))
-      } catch {
-        // Do nothing
-      }
+      await answerCbQuerySafe(
+        ctx,
+        strings(ctx.dbchat, 'only_author_can_reply')
+      )
       return
     }
   }
