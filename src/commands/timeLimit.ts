@@ -3,6 +3,7 @@ import { saveChatProperty } from '@helpers/saveChatProperty'
 import { Telegraf, Context, Extra } from 'telegraf'
 import { strings } from '@helpers/strings'
 import { checkIfFromReplier } from '@middlewares/checkIfFromReplier'
+import { answerCbQuerySafe } from '@helpers/answerCbQuery'
 import { checkLock } from '@middlewares/checkLock'
 
 const options = [
@@ -46,6 +47,7 @@ export function setupTimeLimit(bot: Telegraf<Context>) {
     options.reduce((p, c) => p.concat(c), []),
     checkIfFromReplier,
     async (ctx) => {
+      await answerCbQuerySafe(ctx)
       let chat = ctx.dbchat
       chat.timeGiven = Number(ctx.callbackQuery.data)
       await saveChatProperty(chat, 'timeGiven')

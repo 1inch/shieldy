@@ -4,6 +4,7 @@ import { Telegraf, Context, Extra } from 'telegraf'
 import { strings } from '@helpers/strings'
 import { Language } from '@models/Chat'
 import { checkIfFromReplier } from '@middlewares/checkIfFromReplier'
+import { answerCbQuerySafe } from '@helpers/answerCbQuery'
 import { checkLock } from '@middlewares/checkLock'
 
 export function setupLanguage(bot: Telegraf<Context>) {
@@ -102,6 +103,7 @@ export function setupLanguage(bot: Telegraf<Context>) {
     ],
     checkIfFromReplier,
     async (ctx) => {
+      await answerCbQuerySafe(ctx)
       let chat = ctx.dbchat
       chat.language = ctx.callbackQuery.data as Language
       await saveChatProperty(chat, 'language')

@@ -3,6 +3,7 @@ import { saveChatProperty } from '@helpers/saveChatProperty'
 import { Telegraf, Context, Extra } from 'telegraf'
 import { strings } from '@helpers/strings'
 import { checkIfFromReplier } from '@middlewares/checkIfFromReplier'
+import { answerCbQuerySafe } from '@helpers/answerCbQuery'
 import { CaptchaType } from '@models/Chat'
 import { checkLock } from '@middlewares/checkLock'
 
@@ -25,6 +26,7 @@ export function setupCaptcha(bot: Telegraf<Context>) {
     ['simple', 'digits', 'button', 'image'],
     checkIfFromReplier,
     async (ctx) => {
+      await answerCbQuerySafe(ctx)
       let chat = ctx.dbchat
       chat.captchaType = ctx.callbackQuery.data as CaptchaType
       await saveChatProperty(chat, 'captchaType')
